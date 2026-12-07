@@ -506,7 +506,7 @@ function hurt(n){if(state!=='play')return;if(P.ar>0){const a=Math.min(P.ar,n/3|0
   if(P.hp<=0){state='dead';snd.die();MUS.stop();if(music)setTimeout(()=>MUS.play('over'),400);setTimeout(()=>over('Game over',`Hooligans busted: ${kills} of ${total}`,'Insert coin'),900)}}
 function dmg(t,n){
   if(t.dead||t.hp<=0)return;t.hp-=n;
-  if(t.k){if(!(t.powT>time)){t.powT=time+.22;fx.push({x:t.x,y:t.y,t:0,k:'pow',w:pick(POWS),h:t.k==='boss'?.55:.4})}if(t.k==='boss')wakeBoss(t);else if(!t.aw){t.aw=true;shout(t)}t.aw=true;
+  if(t.k){if(!(t.powT>time)){t.powT=time+.18;fx.push({x:t.x,y:t.y,t:0,k:'blood',mid:true})}if(t.k==='boss')wakeBoss(t);else if(!t.aw){t.aw=true;shout(t)}t.aw=true;
     if(t.hp<=0&&t.k==='boss'){fx.push({x:t.x,y:t.y,t:0,k:'boom'});snd.scratch();say('MC BOOMBOX is down! The guitar shop is open');if(music)MUS.play(inArm?'armory':'theme')}
     if(t.hp<=0){t.dead=true;t.dt=0;kills++;voice(t,'die');bubble(t,t.k==='boss'?'PEACE OUT...':pick(DIE),1.2);if(kills===total)say('Block cleared! Head to the GUITAR SHOP')}else if(Math.random()<(t.k==='punk'?.6:t.k==='boss'?.12:.35)){t.pain=.25;t.atk=0;if(Math.random()<.6)voice(t,'pain')}}
   else if(t.hp<=0)t.fuse=.12;
@@ -813,7 +813,7 @@ function comic(){if(state==='title')return;const dX=Math.cos(P.a),dY=Math.sin(P.
   for(const q of fx){if(q.k!=='pow')continue;const p=pr(q.x,q.y,q.h);if(!p)continue;const k=Math.min(1,q.t/.08),r=Math.max(9,Math.min(30,p.sc*.16))*(0.6+.4*k)*(1+q.t*.6);
     ctx.save();ctx.translate(p.x,p.y-r*.2);ctx.rotate(-.15);ctx.beginPath();for(let i=0;i<20;i++){const a=i/20*Math.PI*2,rr=i%2?r*.62:r;ctx.lineTo(Math.cos(a)*rr*1.25,Math.sin(a)*rr)}ctx.closePath();
     ctx.fillStyle='#ffe23a';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#d0102a';ctx.stroke();ctx.font=font(Math.round(r*.62));ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.strokeText(q.w,0,1);ctx.fillStyle='#d0102a';ctx.fillText(q.w,0,1);ctx.restore()}
-  for(const e of ents){if(!e.bub)continue;const p=pr(e.x,e.y,e.k==='boss'?1.02:.8);if(!p||p.ty>16)continue;const b=e.bub,pop=Math.min(1,b.t/.1),fs=Math.round(Math.max(7,Math.min(15,p.sc*.075))*(0.7+.3*pop));
+  for(const e of ents){if(!e.bub)continue;const up=e.k==="boss"?1.02:.8,bh=e.dead?up-(up-.28)*Math.min(1,e.dt/.3):up,p=pr(e.x,e.y,bh);if(!p||p.ty>16)continue;const b=e.bub,pop=Math.min(1,b.t/.1),fs=Math.round(Math.max(7,Math.min(15,p.sc*.075))*(0.7+.3*pop));
     ctx.font=font(fs);const tw=ctx.measureText(b.txt).width,w=tw+fs*.9,h=fs*1.45,x=p.x-w/2,y=p.y-h-fs*.6,dieing=e.dead;
     ctx.fillStyle='#fff';ctx.strokeStyle='#111';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,h*.45):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
     ctx.beginPath();ctx.moveTo(p.x-fs*.35,y+h-.6);ctx.lineTo(p.x+fs*.1,y+h+fs*.6);ctx.lineTo(p.x+fs*.4,y+h-.6);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(p.x-fs*.35,y+h);ctx.lineTo(p.x+fs*.1,y+h+fs*.6);ctx.lineTo(p.x+fs*.4,y+h);ctx.stroke();
