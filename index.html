@@ -272,8 +272,8 @@ const MAP=[
 "F.K....S.#..I...H...DRN.F..#",
 "FU.......D....A.....FS.AFK.#",
 "FFFFFFFFF#MMMMMMMMMMFFDFFFF#",
-"M...L.....Y..h...L....I....#",
-"M.I.....W......C....A......#",
+"M..AL.A...Y..h...L....I....#",
+"M.I.....W...H..C..S.A......#",
 "MMMMMMMMMMMMMMMMMMMMXXXXMMMM"];
 const MW=MAP[0].length,MH=MAP.length;
 const G=new Uint8Array(MW*MH),SUB=16,FTY=new Uint8Array(MW*MH*SUB*SUB);
@@ -288,7 +288,7 @@ function init(){
     if(c==='P'){P.x=cx;P.y=cy}
     if(c==='I'||c==='K'){const pk=c==='I';ents.push({x:cx,y:cy,k:pk?'punk':'brute',hp:pk?60:130,r:pk?.3:.36,aw:false,cool:1,atk:0,did:false,pain:0,dead:false,dt:0,wan:0,wa:0})}
     if('HASRGN'.includes(c))items.push({x:cx,y:cy,k:c});
-    if(c==='W')ents.push({x:cx,y:cy,k:'boss',hp:1400,max:1400,r:.45,aw:false,cool:1.5,atk:0,did:false,pain:0,dead:false,dt:0,st:1,n:0});
+    if(c==='W')ents.push({x:cx,y:cy,k:'boss',hp:900,max:900,r:.45,aw:false,cool:1.5,atk:0,did:false,pain:0,dead:false,dt:0,st:1,n:0});
     if(c==='B')barrels.push({x:cx,y:cy,hp:20,r:.3,fuse:-1});
     if('YLCUh'.includes(c))props.push({x:cx,y:cy,k:c,r:c==='C'?.48:c==='U'?.42:c==='Y'?.25:c==='h'?.16:.12});
   }
@@ -459,9 +459,9 @@ function hurt(n){if(state!=='play')return;if(P.ar>0){const a=Math.min(P.ar,n/3|0
   if(P.hp<=0){state='dead';snd.die();MUS.stop();if(music)setTimeout(()=>MUS.play('over'),400);setTimeout(()=>over('Game over',`Hooligans busted: ${kills} of ${total}`,'Insert coin'),900)}}
 function dmg(t,n){
   if(t.dead||t.hp<=0)return;t.hp-=n;
-  if(t.k){fx.push({x:t.x,y:t.y,t:0,k:'blood',mid:true});t.aw=true;
+  if(t.k){fx.push({x:t.x,y:t.y,t:0,k:'blood',mid:true});if(t.k==='boss')wakeBoss(t);t.aw=true;
     if(t.hp<=0&&t.k==='boss'){fx.push({x:t.x,y:t.y,t:0,k:'boom'});snd.scratch();say('MC BOOMBOX is down! The guitar shop is open');if(music)MUS.play('theme')}
-    if(t.hp<=0){t.dead=true;t.dt=0;kills++;snd.die();if(kills===total)say('Block cleared! Head to the GUITAR SHOP')}else if(Math.random()<(t.k==='punk'?.6:t.k==='boss'?.05:.35)){t.pain=.25;t.atk=0}}
+    if(t.hp<=0){t.dead=true;t.dt=0;kills++;snd.die();if(kills===total)say('Block cleared! Head to the GUITAR SHOP')}else if(Math.random()<(t.k==='punk'?.6:t.k==='boss'?.12:.35)){t.pain=.25;t.atk=0}}
   else if(t.hp<=0)t.fuse=.12;
 }
 function explode(x,y){fx.push({x,y,t:0,k:'boom'});snd.boom();flashT=.2;
@@ -476,7 +476,7 @@ function fire(){
   for(let i=0;i<n;i++){const a=P.a+(Math.random()-.5)*spread*2,c=Math.cos(a),s=Math.sin(a),wd=dda(P.x,P.y,c,s);let best=null,bd=wd;
     for(const t of targets()){const rx=t.x-P.x,ry=t.y-P.y,al=rx*c+ry*s;if(al<=0||al>=bd)continue;if(Math.abs(-rx*s+ry*c)<t.r){best=t;bd=al}}
     if(best)dmg(best,(5+Math.random()*10|0)*(sg?1:mg?.85:1.2)|0);else fx.push({x:P.x+c*(wd-.05),y:P.y+s*(wd-.05),t:0,k:'puff',mid:true})}
-  for(const e of ents)if(!e.dead&&!e.aw){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<6||(d<12&&los(e.x,e.y,P.x,P.y)))e.aw=true}
+  for(const e of ents)if(!e.dead&&!e.aw&&e.k!=='boss'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<6||(d<12&&los(e.x,e.y,P.x,P.y)))e.aw=true}
 }
 function use(){const c=Math.cos(P.a),s=Math.sin(P.a);
   for(const r of [.6,1.1]){const x=P.x+c*r|0,y=P.y+s*r|0;if(x<0||y<0||x>=MW||y>=MH)continue;const i=y*MW+x;
@@ -544,16 +544,17 @@ $('ovB').addEventListener('click',()=>{if(!isTouch)lock();au();const fresh=state
   if(fresh){setTimeout(startMusic,30);say('Find the GUITAR SHOP. E opens shutters')}else if(music&&!MUS.playing)setTimeout(()=>MUS.play('theme'),30)});
 $('ovR').addEventListener('click',()=>{if(!isTouch)lock();au();init();state='play';$('ov').hidden=true;setTimeout(startMusic,30);say('Restarted. Find the GUITAR SHOP')});
 
+function wakeBoss(e){if(e.aw||e.dead)return;e.aw=true;e.cool=1.2;snd.scratch();say('MC BOOMBOX: Yo! You are on MY block!');if(music)MUS.play('boss')}
 function bossAI(e,dt,dx,dy,d){
-  if(!e.aw){if(d<13&&los(e.x,e.y,P.x,P.y)){e.aw=true;snd.scratch();say('MC BOOMBOX: Yo! You are on MY block!');if(music)MUS.play('boss')}return}
+  if(!e.aw){if(d<17&&los(e.x,e.y,P.x,P.y))wakeBoss(e);return}
   if(e.pain>0){e.pain-=dt;return}
   const p2=e.hp<e.max/2,a=Math.atan2(dy,dx);e.cool-=dt;
   if(e.atk>0){e.atk-=dt;if(!e.did&&e.atk<.25){e.did=true;e.n++;
       const shoot=(ang,sp,k)=>projs.push({x:e.x+Math.cos(ang)*.6,y:e.y+Math.sin(ang)*.6,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,k});
-      if(e.n%3===0){shoot(a,9,'disc');snd.throw()}else{const k=p2?5:3;for(let i=0;i<k;i++)shoot(a+(i-(k-1)/2)*.17,5.5,'wave');snd.blast()}}return}
-  if(e.cool<=0&&d<16&&los(e.x,e.y,P.x,P.y)){e.atk=.6;e.did=false;e.cool=(p2?.65:1.15)+Math.random()*.4;return}
+      if(e.n%3===0){shoot(a,7.5,'disc');snd.throw()}else{const k=p2?5:3;for(let i=0;i<k;i++)shoot(a+(i-(k-1)/2)*.2,4.3,'wave');snd.blast()}}return}
+  if(e.cool<=0&&d<16&&los(e.x,e.y,P.x,P.y)){e.atk=.6;e.did=false;e.cool=(p2?.95:1.5)+Math.random()*.4;return}
   if(Math.random()<dt*.5)e.st*=-1;
-  const want=d>7?0:d<3.5?Math.PI:Math.PI/2*e.st,mv=(p2?2.3:1.6)*dt;
+  const want=d>7?0:d<3?Math.PI:Math.PI/2*e.st,mv=(p2?2:1.4)*dt;
   if(!move(e,Math.cos(a+want)*mv,Math.sin(a+want)*mv,e.r))e.st*=-1}
 
 // ---------- update ----------
@@ -593,7 +594,7 @@ function update(dt){
   }
   for(const p of projs){p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(solid(p.x,p.y)){p.gone=true;if(p.k){fx.push({x:p.x-p.vx*dt,y:p.y-p.vy*dt,t:0,k:'puff',mid:true})}else{snd.smash();fx.push({x:p.x-p.vx*dt,y:p.y-p.vy*dt,t:0,k:'glass',mid:true})}continue}
-    if(Math.hypot(p.x-P.x,p.y-P.y)<(p.k==='wave'?.45:.35)){p.gone=true;if(!p.k)snd.smash();hurt(p.k==='disc'?14+Math.random()*7|0:p.k==='wave'?7+Math.random()*7|0:5+Math.random()*12|0);continue}
+    if(Math.hypot(p.x-P.x,p.y-P.y)<(p.k==='wave'?.45:.35)){p.gone=true;if(!p.k)snd.smash();hurt(p.k==='disc'?10+Math.random()*6|0:p.k==='wave'?5+Math.random()*5|0:5+Math.random()*12|0);continue}
     for(const b of barrels)if(b.hp>0&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+.1){p.gone=true;dmg(b,25)}}
   projs=projs.filter(p=>!p.gone);
   for(const b of barrels)if(b.fuse>0&&(b.fuse-=dt)<=0){b.fuse=-1;explode(b.x,b.y)}
@@ -601,11 +602,11 @@ function update(dt){
   if(!armMsg&&P.x>21&&P.x<24&&P.y>14&&P.y<17){armMsg=true;say('Armory! Stock up, the boss is outside')}
   for(const it of items){if(it.got||Math.hypot(it.x-P.x,it.y-P.y)>.55)continue;let ok=true;
     if(it.k==='H'){if(P.hp>=100)ok=false;else{P.hp=Math.min(100,P.hp+25);say('First aid: +25 health')}}
-    else if(it.k==='A'){P.bul=Math.min(200,P.bul+20);say('Picked up 9mm ammo')}
+    else if(it.k==='A'){P.bul=Math.min(250,P.bul+(P.hasMG?40:20));say('Picked up 9mm ammo')}
     else if(it.k==='S'){P.sh=Math.min(50,P.sh+8);say('Picked up shells')}
     else if(it.k==='R'){if(P.ar>=100)ok=false;else{P.ar=100;say('Kevlar vest!')}}
     else if(it.k==='G'){P.hasSG=true;P.w=2;P.sh+=8;say('Shotgun! Press 2')}
-    else if(it.k==='N'){P.hasMG=true;P.w=3;P.bul=Math.min(200,P.bul+60);say('Machine gun! Press 3')}
+    else if(it.k==='N'){P.hasMG=true;P.w=3;P.bul=Math.min(250,P.bul+120);say('Machine gun! Press 3')}
     if(ok){it.got=true;pickT=.25;snd.pick()}}
 }
 
