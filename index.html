@@ -71,7 +71,7 @@ kbd{font:10px/1 "Press Start 2P",monospace;background:#22123c;color:var(--cyan);
 <div><kbd>Click / Space</kbd><span>shoot</span></div>
 <div><kbd>E</kbd><span>open garage shutters, enter the guitar shop</span></div>
 <div><kbd>Shift</kbd><span>run</span></div>
-<div><kbd>1 2 3</kbd><span>pistol, shotgun, machine gun</span></div>
+<div><kbd>1 2 3</kbd><span>weapons</span></div>
 <div><kbd>Tab</kbd><span>map</span></div>
 <div><kbd>P / Esc</kbd><span>pause, restart</span></div>
 <div><kbd>M</kbd><span>music on / off</span></div>
@@ -641,7 +641,7 @@ function update(dt){
   projs=projs.filter(p=>!p.gone);
   for(const b of barrels)if(b.fuse>0&&(b.fuse-=dt)<=0){b.fuse=-1;explode(b.x,b.y)}
   for(const q of fx)q.t+=dt;fx=fx.filter(q=>q.t<(q.k==='boom'?.45:.3));
-  const nowArm=P.x>21&&P.x<24&&P.y>14&&P.y<17;if(nowArm!==inArm){inArm=nowArm;if(music&&!(boss&&boss.aw&&!boss.dead))MUS.play(curTrack())}
+  const nowArm=P.x>21&&P.x<24&&P.y>14&&P.y<17,nowZone=P.y>14&&P.y<17.4;if(nowZone!==inArm){inArm=nowZone;if(music&&!(boss&&boss.aw&&!boss.dead))MUS.play(curTrack())}
   if(!armMsg&&nowArm){armMsg=true;say('Armory! Stock up, the boss is outside')}
   for(const it of items){if(it.got||Math.hypot(it.x-P.x,it.y-P.y)>.55)continue;let ok=true;
     if(it.k==='H'){if(P.hp>=100)ok=false;else{P.hp=Math.min(100,P.hp+25);say('First aid: +25 health')}}
