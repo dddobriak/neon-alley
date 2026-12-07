@@ -181,7 +181,8 @@ const FLT=[
  mk(64,64,g=>{rect(g,0,0,64,64,'#a8a4ae');speck(g,['#9a96a0','#b8b4be'],1200,0,0,64,64)}),
  mk(64,64,g=>{rect(g,0,0,64,64,'#34303a');rect(g,8,10,26,18,'#2c2932');rect(g,38,36,20,22,'#3a3640');speck(g,['#2a2730','#3e3a44','#444049'],2400,0,0,64,64);g.strokeStyle='#1e1c22';g.lineWidth=.6;g.beginPath();g.moveTo(0,30);g.lineTo(14,34);g.lineTo(20,48);g.lineTo(34,52);g.moveTo(44,4);g.lineTo(48,20);g.lineTo(62,24);g.stroke()}),
  mk(64,64,g=>{rect(g,0,0,64,64,'#e0b438');speck(g,['#c89a28','#f0c850'],800,0,0,64,64)}),
- mk(64,64,g=>{rect(g,0,0,64,64,'#d8d6de');speck(g,['#c4c2ca','#e8e6ee'],800,0,0,64,64)})];
+ mk(64,64,g=>{rect(g,0,0,64,64,'#d8d6de');speck(g,['#c4c2ca','#e8e6ee'],800,0,0,64,64)}),
+ mk(64,64,g=>{rect(g,0,0,64,64,'#4a3220');speck(g,['#3a2616','#5a3e28','#6a4a30'],2200,0,0,64,64);for(let i=0;i<40;i++){const x=rnd()*62,y=rnd()*62;g.strokeStyle=rnd()<.5?'#3a7a3a':'#4a9a42';g.lineWidth=.6;g.beginPath();g.moveTo(x,y+2);g.lineTo(x-.8,y);g.moveTo(x,y+2);g.lineTo(x+.8,y-.4);g.stroke()}})];
 
 // ---------- sky (1024 wide, wraps) ----------
 const SKW=2048,SKY=(()=>{const c=document.createElement('canvas');c.width=SKW;c.height=HALF*2;const g=c.getContext('2d');g.scale(2,2);
@@ -240,7 +241,7 @@ SP.boom=[mk(64,64,g=>{circ(g,32,32,16,'#ff9020');circ(g,32,32,9,'#fff080')}),mk(
 SP.puff=[mk(64,64,g=>{circ(g,32,32,10,'#d8d0e0');circ(g,32,32,5,'#fff')}),mk(64,64,g=>{circ(g,28,30,10,'#8a849a');circ(g,38,36,8,'#6a647a')})];
 SP.blood=[mk(64,64,g=>{circ(g,32,32,9,'#d01030');circ(g,40,26,5,'#a00820')}),mk(64,64,g=>{circ(g,30,36,8,'#8a0620');circ(g,40,40,5,'#6a0418')})];
 SP.glass=[mk(64,64,g=>{for(let i=0;i<9;i++)rect(g,18+rnd()*28|0,18+rnd()*28|0,4,4,i%2?'#8af09a':'#e8fff0')}),mk(64,64,g=>{for(let i=0;i<7;i++)rect(g,10+rnd()*44|0,20+rnd()*40|0,3,3,'#5ad07a')})];
-SP.Y=mk(64,128,g=>{g.strokeStyle='#7a5430';g.lineWidth=7;g.beginPath();g.moveTo(30,128);g.quadraticCurveTo(26,80,36,34);g.stroke();g.strokeStyle='#4a3018';g.lineWidth=1;for(let y=40;y<128;y+=6){g.beginPath();g.moveTo(26,y);g.lineTo(38,y-2);g.stroke()}
+SP.Y=mk(64,128,g=>{g.strokeStyle='#7a5430';g.lineWidth=7;g.beginPath();g.moveTo(30,128);g.quadraticCurveTo(26,80,36,34);g.stroke();g.save();g.globalCompositeOperation='source-atop';g.strokeStyle='#4a3018';g.lineWidth=1;for(let y=40;y<128;y+=6){g.beginPath();g.moveTo(20,y+1);g.lineTo(44,y-3);g.stroke()}g.restore()
   for(let k=0;k<9;k++){const a=-Math.PI+k*Math.PI/8-.1,len=24+(k%2)*6;g.strokeStyle=k%2?'#1f7a42':'#2fa055';g.lineWidth=5;g.beginPath();g.moveTo(36,34);g.quadraticCurveTo(36+Math.cos(a)*len*.6,34+Math.sin(a)*len*.6-8,36+Math.cos(a)*len,34+Math.sin(a)*len*.4+14);g.stroke()}
   circ(g,33,38,3,'#5a3a18');circ(g,39,39,3,'#5a3a18')});
 SP.L=mk(64,128,g=>{rect(g,30,18,4,110,'#2a2634');rect(g,26,120,12,8,'#2a2634');rect(g,30,16,18,3,'#2a2634');rect(g,40,19,12,5,'#3a3444')},g=>{rect(g,41,24,10,3,'#ff5ac8');circ(g,46,28,2,'#ffc0ea')});
@@ -272,8 +273,8 @@ const MAP=[
 "F.K....S.#..I...H...DRN.F..#",
 "FU.......D....A.....FS.AFK.#",
 "FFFFFFFFF#MMMMMMMMMMFFDFFFF#",
-"M..AL.A...Y..h...L....I....#",
-"M.I.....W...H..C..S.A......#",
+"M...L.....Y..h...L.A..I....#",
+"MCI.....W...H..A..S.A......#",
 "MMMMMMMMMMMMMMMMMMMMXXXXMMMM"];
 const MW=MAP[0].length,MH=MAP.length;
 const G=new Uint8Array(MW*MH),SUB=16,FTY=new Uint8Array(MW*MH*SUB*SUB);
@@ -306,6 +307,7 @@ function init(){
     FTY[y*MW*SUB+x]=t}
   const snug=o=>{const cx=o.x|0,cy=o.y|0;for(const[dx,dy]of[[0,1],[0,-1],[1,0],[-1,0]]){const t=G[(cy+dy)*MW+cx+dx];if(t&&t!==4){if(dx)o.x=cx+.5+dx*(.5-o.r-.02);else o.y=cy+.5+dy*(.5-o.r-.02)}}};
   props.forEach(snug);barrels.forEach(snug);
+  for(const p of props)if(p.k==='Y')for(let y=Math.floor((p.y-.45)*SUB);y<(p.y+.45)*SUB;y++)for(let x=Math.floor((p.x-.45)*SUB);x<(p.x+.45)*SUB;x++){if(x<0||y<0||x>=MW*SUB||y>=MH*SUB)continue;const dx=Math.abs((x+.5)/SUB-p.x),dy=Math.abs((y+.5)/SUB-p.y);FTY[y*MW*SUB+x]=Math.max(dx,dy)>.37?2:6}
   total=ents.length;boss=ents.find(e=>e.k==='boss')||null;
 }
 
@@ -618,7 +620,7 @@ function render(){
   const dX=Math.cos(P.a),dY=Math.sin(P.a),pX=-dY*.66,pY=dX*.66,PJ=RW/2/.66,sr=2/RS;
   for(let x=0;x<RW;x++){let u=((P.a+COLA[x])/(Math.PI*2)*SKW)%SKW;if(u<0)u+=SKW;u|=0;for(let y=0;y<RH2;y++)U[y*RW+x]=SKY[(y*sr|0)*SKW+u]}
   const GW=MW*SUB,GH=MH*SUB,TXA=[];
-  for(let y=RH2;y<RVH;y++){const rd=.5*PJ/(y-RH2+.5),l=lightOf(rd),fa=fogOf(rd),k=Math.max(0,Math.min(4,Math.floor(Math.log2(rd*2*.66/RW*128*1.5)))),sz=128>>k,sm=sz-1,TX=TXA;for(let i=0;i<6;i++)TXA[i]=FLT[i].m[k];
+  for(let y=RH2;y<RVH;y++){const rd=.5*PJ/(y-RH2+.5),l=lightOf(rd),fa=fogOf(rd),k=Math.max(0,Math.min(4,Math.floor(Math.log2(rd*2*.66/RW*128*1.5)))),sz=128>>k,sm=sz-1,TX=TXA;for(let i=0;i<FLT.length;i++)TXA[i]=FLT[i].m[k];
     let fx_=P.x+rd*(dX-pX),fy=P.y+rd*(dY-pY);const sx=rd*2*pX/RW,sy=rd*2*pY/RW,r1=y*RW;
     for(let x=0;x<RW;x++){const gx=fx_*SUB|0,gy=fy*SUB|0,ft=gx>=0&&gy>=0&&gx<GW&&gy<GH?FTY[gy*GW+gx]:1,c=TX[ft][((fy*sz)&sm)*sz+((fx_*sz)&sm)];fx_+=sx;fy+=sy;U[r1+x]=sh(c,l,fa)}}
   for(let x=0;x<RW;x++){
