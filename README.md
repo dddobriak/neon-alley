@@ -1,6 +1,6 @@
 # Neon Alley
 
-A tiny Doom-style shooter set on a summer night in 1986. Clear the brick backstreets of long-haired hooligans and make it to the guitar shop. Stock up in the armory, then take down the final boss, MC BOOMBOX.
+A tiny Doom-style shooter set on a summer night in 1986. Clear the brick backstreets of long-haired hooligans and make it to the guitar shop. Stock up in the armory, then take down the final boss, MC BOOMBOX. Use the payphone in the armory to call Roxy.
 
 **Play:** https://dddobriak.github.io/neon-alley/
 
