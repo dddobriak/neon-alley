@@ -270,9 +270,11 @@ const carDmg=(lvl)=>mk(96,48,g=>{const body=lvl>1?'#6a1a22':'#c01c34';rect(g,4,2
 SP.C1=carDmg(1);SP.C2=carDmg(2);
 SP.C=mk(96,48,g=>{rect(g,4,20,88,20,'#d0203a');g.fillStyle='#d0203a';g.beginPath();g.moveTo(22,21);g.lineTo(30,6);g.lineTo(66,6);g.lineTo(74,21);g.fill();rect(g,32,8,32,12,'#1a1430');rect(g,34,9,10,4,'#4a3a70');rect(g,4,30,88,2,'#ff7a90');rect(g,4,34,88,3,'#1a1a1a');rect(g,8,38,14,10,'#141414');rect(g,74,38,14,10,'#141414');rect(g,38,30,20,5,'#c0c0c8')},g=>{rect(g,6,24,14,5,'#fff6c0');rect(g,76,24,14,5,'#fff6c0')});
 SP.U=mk(80,48,g=>{rect(g,4,10,72,34,'#2a6a3a');rect(g,4,10,72,3,'#3a8a4a');for(let x=10;x<76;x+=10)rect(g,x,14,2,28,'#1e5028');rect(g,2,4,76,7,'#1e4a2a');rect(g,8,44,6,4,'#1a1a1a');rect(g,66,44,6,4,'#1a1a1a');rect(g,22,24,18,8,'#e8e0c0');g.fillStyle='#1a1a1a';g.font='bold 6px sans-serif';g.fillText('TRASH',23,30);g.fillStyle='#ff3aa8';g.font='bold 10px sans-serif';g.fillText('NYC',48,34);ell(g,30,4,10,4,'#3a3a3a');ell(g,54,3,8,4,'#2a2a30')});
-const water=fr=>mk(48,96,g=>{},g=>{const o=fr?2:-2;g.lineCap='round';for(const [w,c] of [[7,'#5ac8ff'],[4,'#bfeaff'],[1.6,'#ffffff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(24,70);g.quadraticCurveTo(24+o,30,24+o*.5,8);g.stroke();
-    g.beginPath();g.moveTo(24,70);g.quadraticCurveTo(10+o,40,4,74);g.stroke();g.beginPath();g.moveTo(24,70);g.quadraticCurveTo(38-o,40,44,74);g.stroke()}for(let i=0;i<14;i++)circ(g,6+((i*13+fr*7)%36),10+((i*17+fr*11)%60),.9,'#e8f8ff');
-  rect(g,18,70,12,8,'#d02020');rect(g,20,70,3,8,'#f05040');rect(g,16,76,16,4,'#901010');ell(g,24,92,20,3,'#5ac8ff')});
+const water=fr=>mk(80,48,g=>{ell(g,40,45.5,34,2.6,'#3a8ac8');rect(g,10,12,12,32,'#d02020');rect(g,12,12,3,32,'#f05040');ell(g,16,12,7,4,'#d02020');rect(g,14,4,4,6,'#d02020');rect(g,3,21,4,4,'#e0b030');rect(g,8,42,16,4,'#901010');rect(g,5,20,6,6,'#b81818')},
+  g=>{const o=fr?2.5:0;g.lineCap='round';for(const [w,c] of [[5,'#4ab8f0'],[3,'#a8e4ff'],[1.2,'#ffffff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(24,23);g.quadraticCurveTo(46+o,10-o,72-o,44);g.stroke()}
+    g.strokeStyle='#bfeaff';g.lineWidth=1.4;g.beginPath();g.moveTo(24,24);g.quadraticCurveTo(40,18+o,56+o,44);g.stroke();
+    for(let i=0;i<22;i++){const t=((i*37+fr*13)%100)/100,x=24+t*48,y=23-Math.sin(t*Math.PI)*14+t*21;circ(g,x+((i*7)%5)-2,y+((i*11)%7)-3,.7,'#e8f8ff')}
+    for(let i=0;i<8;i++)circ(g,62+((i*9+fr*5)%16),40+((i*5)%5),1,'#d8f4ff');rect(g,22,21.5,4,4,'#e0b030')});
 SP.hw=[water(0),water(1)];
 SP.smk=mk(64,64,g=>{circ(g,32,36,16,'#3a3440');circ(g,24,30,11,'#4a4450');circ(g,40,28,12,'#2e2a34');circ(g,32,22,9,'#56505e')});
 SP.h=mk(32,48,g=>{rect(g,10,12,12,32,'#d02020');rect(g,12,12,3,32,'#f05040');ell(g,16,12,7,4,'#d02020');rect(g,14,4,4,6,'#d02020');rect(g,5,20,22,6,'#b81818');rect(g,3,21,3,4,'#e0b030');rect(g,26,21,3,4,'#e0b030');rect(g,8,42,16,4,'#901010')});
@@ -740,7 +742,7 @@ function sprites(dX,dY,pX,pY,PJ){
   const L=[];
   for(const it of items)if(!it.got)L.push({x:it.x,y:it.y,t:SP[it.k],s:it.k==='G'?.3:.24});
   for(const b of barrels)if(b.hp>0)L.push({x:b.x,y:b.y,t:SP.B,s:.42});
-  for(const p of props){if(p.k==='h'&&p.hp<=0){L.push({x:p.x,y:p.y,t:SP.hw[(time*9+p.x|0)%2],s:1});continue}L.push({x:p.x,y:p.y,t:p.k==='O'?SP.O[(time*7+p.x|0)%2]:p.k==='C'&&p.hp<=0?SP.C2:p.k==='C'&&p.hp<55?SP.C1:SP[p.k],s:PS[p.k]})}
+  for(const p of props){if(p.k==='h'&&p.hp<=0){L.push({x:p.x,y:p.y,t:SP.hw[(time*9+p.x|0)%2],s:.32});continue}L.push({x:p.x,y:p.y,t:p.k==='O'?SP.O[(time*7+p.x|0)%2]:p.k==='C'&&p.hp<=0?SP.C2:p.k==='C'&&p.hp<55?SP.C1:SP[p.k],s:PS[p.k]})}
   for(const e of ents)L.push({x:e.x,y:e.y,t:(e.k==='boss'&&!e.dead&&e.hatS?(e.hatS===1?SP.bossNH:SP.bossSH):SP[e.k])[frameOf(e)],s:e.k==='punk'?.66:e.k==='boss'?.86:.7});
   for(const p of projs)L.push({x:p.x,y:p.y,t:p.k==='hat'?SP.hat[(time*10|0)%2]:SP[p.k||'bottle'],s:p.k==='wave'?.32:p.k==='disc'?.2:p.k==='hat'?.36:.16,mid:1,full:p.k==='wave'||p.k==='hat'});
   for(const q of fx){if(q.k==='pow')continue;if(q.k==='smoke'){L.push({x:q.x,y:q.y,t:SP.smk,s:.25+q.t*.35,z:q.z+q.t*.7});continue}const fr=SP[q.k],i=Math.min(fr.length-1,q.t/.15|0);L.push({x:q.x,y:q.y,t:fr[i],s:q.k==='boom'?1.1:.2,mid:q.mid,full:q.k==='boom'})}
