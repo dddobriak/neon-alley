@@ -765,7 +765,7 @@ function sprites(dX,dY,pX,pY,PJ){
       for(let y=y0;y<y1;y++){const ty=(y-top)/h*th|0;if(ty<0||ty>=th)continue;const c=D[ty*tw+tx],a=c>>>24;if(a>128)U[y*RW+x]=a===254?sh(c,256,fa>>2):sh(c,l,fa)}}}
 }
 const hud=document.createElement('canvas');hud.width=W;hud.height=32;{const g=hud.getContext('2d');g.fillStyle='#160a28';g.fillRect(0,0,W,32);g.fillStyle='#2a1446';for(let x=0;x<W;x+=8)g.fillRect(x,0,1,32);for(let y=4;y<32;y+=8)g.fillRect(0,y,W,1);
-  g.fillStyle='#3af0ff';[46,96,140,180,236].forEach(x=>g.fillRect(x,3,1,26));g.fillStyle='#ff3aa8';g.fillRect(0,0,W,1)}
+  g.fillStyle='#3af0ff';[48,106,140,180,236].forEach(x=>g.fillRect(x,3,1,26));g.fillStyle='#ff3aa8';g.fillRect(0,0,W,1)}
 function wc(w,h,fn){const c=document.createElement('canvas');c.width=w*3;c.height=h*3;const g=c.getContext('2d');g.scale(3,3);fn(g);return c}
 const lgr=(g,x0,x1,st,y0=0,y1=0)=>{const r=g.createLinearGradient(x0,y0,x1,y1);st.forEach((c,i)=>r.addColorStop(i/(st.length-1),c));return r};
 const poly=(g,p,f)=>{g.fillStyle=f;pathOf(g,p);g.closePath();g.fill()};
@@ -850,8 +850,8 @@ function drawHUD(){
   ctx.drawImage(hud,0,VH);ctx.textAlign='center';
   const num=(v,x)=>{ctx.font='12px "Press Start 2P",monospace';ctx.fillStyle='#7a0a50';ctx.fillText(v,x+1,VH+21);ctx.fillStyle='#ff3aa8';ctx.fillText(v,x,VH+20)};
   const lab=(t,x)=>{ctx.font='5px "Press Start 2P",monospace';ctx.fillStyle='#3af0ff';ctx.fillText(t,x,VH+29)};
-  num(P.w===4?'--':P.w===2?P.sh:P.bul,23);lab('AMMO',23);num(P.hp+'%',71);lab('HEALTH',71);
-  ctx.font='7px "Press Start 2P",monospace';[[4,'0',true],[1,'1',true],[2,'2',P.hasSG],[3,'3',P.hasMG]].forEach(([w,c,have],k)=>{ctx.fillStyle=!have?'#4a3a66':P.w===w?'#ffd050':'#a898c8';ctx.fillText(c,104+k*9.5,VH+17)});lab('ARMS',118);
+  num(P.w===4?'--':P.w===2?P.sh:P.bul,24);lab('AMMO',24);num(P.hp+'%',77);lab('HEALTH',77);
+  ctx.font='7px "Press Start 2P",monospace';[[4,'0',true],[1,'1',true],[2,'2',P.hasSG],[3,'3',P.hasMG]].forEach(([w,c,have],k)=>{ctx.fillStyle=!have?'#4a3a66':P.w===w?'#ffd050':'#a898c8';ctx.fillText(c,108+k*7.2,VH+17)});lab('ARMS',123);
   if(boss&&boss.aw&&!boss.dead&&state!=='title'){ctx.fillStyle='#000a';ctx.fillRect(79,17,162,8);ctx.fillStyle=boss.hp<boss.max/2?'#ff3a3a':'#ff3aa8';ctx.fillRect(80,18,160*Math.max(0,boss.hp)/boss.max,6);ctx.font='6px "Press Start 2P",monospace';ctx.fillStyle='#ffd050';ctx.fillText('MC BOOMBOX',160,15)}
   face(160,VH+16);num(P.ar+'%',208);lab('ARMOR',208);num(kills+'/'+total,278);lab('BUSTED',278);
   ctx.textAlign='left';
