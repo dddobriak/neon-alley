@@ -6,4 +6,4 @@ A tiny Doom-style shooter set on a summer night in 1986. Clear the brick backstr
 
 One HTML file, no assets: textures, sprites, sound effects and music are all generated in the browser.
 
-**Controls:** WASD move, mouse or arrows turn, click or Space shoot, E open shutters, Shift run, 0-3 weapons (0 is the frying pan), Tab map, M music, P or Esc pause, F fullscreen. On phones: touch controls and a FULL button.
+**Controls:** WASD move, mouse or arrows turn, click or Space shoot, E open shutters, Shift run, 0-3 or mouse wheel weapons (0 is the frying pan), Tab map, M music, P or Esc pause, F fullscreen. On phones: touch controls and a FULL button.
